@@ -21,7 +21,7 @@ h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.06}
 </style>
 <script>document.documentElement.className+=' js'</script>
 </head>
-<body><div id="en">
+<body><div id="ent"><img src="emblem.png" alt=""><div class="nom"><b>NYX</b>Prive Transport</div><button type="button" id="ent_btn">Enter</button></div><script>(function(){var e=document.getElementById("ent"),v=0;try{v=sessionStorage.getItem("nyx_in")}catch(x){}if(v){e.parentNode.removeChild(e)}else{document.body.classList.add("ent-on")}})();</script><div id="en">
 
 <style>
 .idioma{background:#1b1c20;border-bottom:1px solid rgba(255,255,255,.06)}.idioma .wrap{display:flex;justify-content:flex-start!important;gap:6px;height:36px!important;height:36px;align-items:stretch}.idioma a{display:flex;align-items:center;padding:0 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9a948a;text-decoration:none;border-bottom:2px solid transparent}.idioma a.on{color:#e6ddce;border-bottom-color:#e6ddce}
@@ -452,6 +452,17 @@ form button{background:var(--dorado);color:var(--tinta)}
 
 #inicio_en .fondo #son_en{position:absolute;right:16px;bottom:16px;z-index:3;width:42px;height:42px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.45)}
 @media(min-width:1000px){#inicio_en .fondo #son_en{right:28px;bottom:24px}}
+
+/* Pantalla de entrada: sale una vez por visita; al pulsar Enter empiezan vídeo y música */
+#ent{display:none;position:fixed;inset:0;z-index:9999;background:#0b0b0a;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .9s ease,visibility .9s}
+.js #ent{display:flex}
+#ent.fuera{opacity:0;visibility:hidden}
+#ent img{width:84px;height:auto;opacity:.95}
+#ent .nom{font-size:12px;letter-spacing:.42em;color:#d8cdb8;text-transform:uppercase;text-align:center;line-height:2}
+#ent .nom b{display:block;font-size:20px;letter-spacing:.5em;color:#f4efe6;font-weight:600}
+#ent button{margin-top:10px;background:transparent;color:var(--dorado);border:1px solid var(--dorado);border-radius:999px;padding:13px 40px;font:600 13px/1 inherit;letter-spacing:.32em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+#ent button:hover{background:var(--dorado);color:#0b0b0a}
+body.ent-on{overflow:hidden}
 </style>
 <script>
 (function(){
@@ -508,5 +519,11 @@ t();setInterval(t,30000)})();
   document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(!muted&&started&&!v.paused)play()});
 })();
 </script>
-</body>
+<script>
+(function(){var b=document.getElementById('ent_btn');if(!b)return;
+b.addEventListener('click',function(){var e=document.getElementById('ent');
+try{sessionStorage.setItem('nyx_in','1')}catch(x){}
+e.classList.add('fuera');document.body.classList.remove('ent-on');
+setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},1000)})})();
+</script></body>
 </html>
