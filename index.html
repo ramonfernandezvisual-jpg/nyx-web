@@ -491,7 +491,7 @@ t();setInterval(t,30000)})();
   a.volume=.55;var muted=false,started=false;
   function ui(on){b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Mute sound':'Turn sound on')}
   function sync(){if(a.duration&&isFinite(v.currentTime)){var t=v.currentTime%a.duration;if(Math.abs(a.currentTime-t)>0.5&&Math.abs(a.currentTime-t)<a.duration-0.5)a.currentTime=t}}
-  function play(){if(muted)return;if(a.readyState>0)sync();var p=a.play();if(p&&p.then)p.then(function(){started=true;ui(true)},function(){ui(false)});}
+  function play(){if(muted)return;if(!started){try{v.currentTime=0;a.currentTime=0}catch(e){}}else if(a.readyState>0)sync();var p=a.play();if(p&&p.then)p.then(function(){started=true;ui(true)},function(){ui(false)});}
   /* Intenta sonar al cargar; si el navegador no lo permite, arranca con el primer toque, clic o tecla */
   window.addEventListener('load',function(){a.preload='auto';a.load();play()});
   function first(e){if(started||muted)return;if(e.target&&e.target.closest&&e.target.closest('#son_en'))return;play()}
