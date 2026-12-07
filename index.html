@@ -55,7 +55,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
       <a class="link" href="tel:+17027765785">Call (702) 776-5785</a>
     </div>
     <div class="franja"><div><small>Availability</small><b>24/7</b></div><div><small>Coverage</small><b>Las Vegas Valley</b></div><div><small>Vehicle</small><b>Cadillac Escalade</b></div></div>
-    <div class="base"><a href="#servicio_en" style="text-decoration:none">See the service &nbsp;↓</a><span class="ctl"><button class="pausa-btn" id="son_en" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="pausa-btn" id="pausa_en" aria-label="Pause animation">II</button></span></div>
+    <div class="base"><a href="#servicio_en" style="text-decoration:none">See the service &nbsp;↓</a><audio id="mus" src="musica.mp3" loop preload="none"></audio><span class="ctl"><button class="pausa-btn" id="son_en" aria-label="Turn sound on" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="pausa-btn" id="pausa_en" aria-label="Pause animation">II</button></span></div>
   </div>
 </section>
 
@@ -486,20 +486,23 @@ t();setInterval(t,30000)})();
 })();
 
 (function(){
-  var b=document.getElementById('son_en'),v=document.querySelector('#inicio_en video'),a=null;
-  if(!b||!v)return;
-  function sync(){if(a&&a.duration&&isFinite(v.currentTime)){var d=Math.abs(a.currentTime-(v.currentTime%a.duration));if(d>0.4&&d<a.duration-0.4)a.currentTime=v.currentTime%a.duration}}
-  function setOn(on){b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')}
+  var b=document.getElementById('son_en'),v=document.querySelector('#inicio_en video'),a=document.getElementById('mus');
+  if(!b||!v||!a)return;
+  a.volume=.55;var muted=false,started=false;
+  function ui(on){b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Mute sound':'Turn sound on')}
+  function sync(){if(a.duration&&isFinite(v.currentTime)){var t=v.currentTime%a.duration;if(Math.abs(a.currentTime-t)>0.5&&Math.abs(a.currentTime-t)<a.duration-0.5)a.currentTime=t}}
+  function play(){if(muted)return;if(a.readyState>0)sync();var p=a.play();if(p&&p.then)p.then(function(){started=true;ui(true)},function(){ui(false)});}
+  /* Intenta sonar al cargar; si el navegador no lo permite, arranca con el primer toque, clic o tecla */
+  window.addEventListener('load',function(){a.preload='auto';a.load();play()});
+  function first(e){if(started||muted)return;if(e.target&&e.target.closest&&e.target.closest('#son_en'))return;play()}
+  ['pointerdown','touchend','keydown','click'].forEach(function(n){document.addEventListener(n,first,{passive:true})});
   b.addEventListener('click',function(){
-    if(!a){a=new Audio();a.src='musica.mp3';a.loop=true;a.preload='auto';a.volume=.55;
-      v.addEventListener('pause',function(){a.pause()});
-      v.addEventListener('play',function(){if(b.getAttribute('aria-pressed')==='true'){sync();a.play().catch(function(){})}});
-      v.addEventListener('seeked',sync);
-    }
-    if(b.getAttribute('aria-pressed')==='true'){a.pause();setOn(false)}
-    else{if(a.readyState>0)sync();var p=a.play();if(p&&p.catch)p.catch(function(){setOn(false)});setOn(true)}
+    if(!a.paused){a.pause();muted=true;ui(false)}
+    else{muted=false;play()}
   });
-  document.addEventListener('visibilitychange',function(){if(a&&document.hidden)a.pause();else if(a&&b.getAttribute('aria-pressed')==='true'&&!v.paused)a.play().catch(function(){})});
+  v.addEventListener('pause',function(){a.pause()});
+  v.addEventListener('play',function(){if(!muted&&started)play()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(!muted&&started&&!v.paused)play()});
 })();
 </script>
 </body>
