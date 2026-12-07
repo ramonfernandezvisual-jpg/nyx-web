@@ -371,10 +371,9 @@ button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba
 .link{border-bottom:0;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat;transition:background-size .7s cubic-bezier(.2,.7,.2,1),color .5s ease}
 .link:hover{background-size:0% 1px;background-position:right bottom}
 /* 3. Coche con zoom lento */
-#vehiculo_en .coche{transition:opacity 1.6s ease,transform 2.6s cubic-bezier(.2,.7,.2,1)}
-.js #vehiculo_en .coche.rv{opacity:0;transform:scale(1.06)}
-.js #vehiculo_en .coche.rv.in{opacity:1;transform:scale(1)}
-#vehiculo_en .coche.in:hover{transform:scale(1.035)}
+#vehiculo_en .coche{transition:opacity 1.6s ease}
+.js #vehiculo_en .coche.rv{opacity:0}
+.js #vehiculo_en .coche.rv.in{opacity:1}
 /* 1. Aparición suave al bajar */
 .js .rv:not(.coche){opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .js .rv:not(.coche).in{opacity:1;transform:none}
