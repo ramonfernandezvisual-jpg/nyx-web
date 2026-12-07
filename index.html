@@ -373,10 +373,7 @@ button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba
 .link{border-bottom:0;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat;transition:background-size .7s cubic-bezier(.2,.7,.2,1),color .5s ease}
 .link:hover{background-size:0% 1px;background-position:right bottom}
 /* 3. Coche con zoom lento */
-#vehiculo_en .coche{transition:opacity 1.6s ease,filter 1.4s ease;filter:brightness(.92) contrast(1.02)}
-#vehiculo_en .coche:hover{filter:brightness(1.22) contrast(1.06) saturate(1.05)}
-.js #vehiculo_en .coche.rv{opacity:0}
-.js #vehiculo_en .coche.rv.in{opacity:1}
+
 /* 1. Aparición suave al bajar */
 .js .rv:not(.coche){opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .js .rv:not(.coche).in{opacity:1;transform:none}
@@ -440,6 +437,24 @@ form button{background:var(--dorado);color:var(--tinta)}
 #vehiculo_en{padding:56px 0 40px}
 .hora .lv{margin-right:.45em}
 #inicio_en h1,#servicio_en h2,#vehiculo_en h2,#disponibilidad_en h2{text-wrap:balance}
+/* El coche se enciende: una luz lo recorre de izquierda a derecha y termina con un destello */
+#vehiculo_en .coche{
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 60%),radial-gradient(ellipse at center,#000 55%,transparent 78%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 60%),radial-gradient(ellipse at center,#000 55%,transparent 78%);
+ -webkit-mask-size:250% 100%,100% 100%;mask-size:250% 100%,100% 100%;
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+ -webkit-mask-position:0 0,center;mask-position:0 0,center;
+ filter:brightness(.92) contrast(1.02);transition:filter 1.4s ease}
+#vehiculo_en .coche:hover{filter:brightness(1.22) contrast(1.06) saturate(1.05)}
+.js #vehiculo_en .coche.rv{opacity:1;-webkit-mask-position:100% 0,center;mask-position:100% 0,center;filter:brightness(.3)}
+.js #vehiculo_en .coche.rv.in{-webkit-mask-position:0 0,center;mask-position:0 0,center;filter:brightness(.92) contrast(1.02);animation:encender 2.8s cubic-bezier(.3,.6,.3,1)}
+.js #vehiculo_en .coche.rv.in:hover{filter:brightness(1.22) contrast(1.06) saturate(1.05)}
+@keyframes encender{
+ 0%{-webkit-mask-position:100% 0,center;mask-position:100% 0,center;filter:brightness(.3)}
+ 68%{-webkit-mask-position:0 0,center;mask-position:0 0,center;filter:brightness(1)}
+ 84%{filter:brightness(1.38) contrast(1.05)}
+ 100%{-webkit-mask-position:0 0,center;mask-position:0 0,center;filter:brightness(.92) contrast(1.02)}}
 </style>
 <script>
 (function(){
